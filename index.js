@@ -66,9 +66,8 @@ client.on('voiceStateUpdate', (oldState, newState) => {
                 activeDays: 0
             };
             
-            // Cong don vao tong thoi gian
             userStats.weeklyTotal += durationMins;
-            userStats.t2 += durationMins; // Mac dinh tinh vao ngay hien tai
+            userStats.t2 += durationMins;
             studyData.set(userId, userStats);
         }
     }
@@ -85,7 +84,7 @@ client.on('interactionCreate', async interaction => {
     if (commandName === 'report') {
         const hours = Math.floor(stats.weeklyTotal / 60);
         const mins = stats.weeklyTotal % 60;
-        const targetMins = 480; // 8 gio
+        const targetMins = 480;
         const progressPercent = Math.min(100, Math.round((stats.weeklyTotal / targetMins) * 100));
         const isPassed = stats.weeklyTotal >= targetMins;
 
